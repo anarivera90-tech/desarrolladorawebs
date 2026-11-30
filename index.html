@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotiza tu página web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fresca, cercana, con energía; habla al cliente de tú
+   IDEA: landing de estudio creativo — bloques de color redondeados, ondas y destellos
+   PICTURE: ventana de navegador ilustrada sobre mancha lila + tarjetas de servicio de colores
+   COLOUR and TYPE: lima #dcf35b, lila #e3cdf7, violeta #6c5cf0, tinta #16141a; Lexend + DM Sans
+   LAYOUT: hero (título | ilustración) → tarjetas → banda lima de ajustes → presupuesto violeta */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#15131b);--ink:light-dark(#16141a,#f3f1f7);--mute:light-dark(#5e5a66,#aaa5b5);--card:light-dark(#fff,#211e29);--line:light-dark(#e6e3ea,#34303d);--lime:#dcf35b;--lila:#e3cdf7;--vio:#6c5cf0;--dk:#16141a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.btn{font-family:Lexend,"DM Sans",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(28px,4vw,48px)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.03;font-weight:700;margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
+h1 .ch{display:inline-flex;gap:2px;vertical-align:middle;margin-left:10px}
+h1 .ch svg{width:clamp(18px,2.2vw,26px);height:clamp(18px,2.2vw,26px)}
+.sub{font-size:18px;color:var(--mute);margin:0 0 26px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--vio);color:#fff;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.art{position:relative;background:var(--lila);border-radius:28px;aspect-ratio:5/4;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.hint{color:var(--mute);margin:0 0 22px}
+.sec{padding:clamp(28px,4vw,48px) 0}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;display:flex;flex-direction:column;gap:8px;cursor:pointer;border-radius:22px;padding:20px 20px 22px;color:var(--dk);min-height:240px;border:2.5px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.opt:nth-child(1){background:var(--lila)}.opt:nth-child(2){background:var(--lime)}
+.opt:nth-child(3){background:#fff;border-color:#e6e3ea}.opt:nth-child(4){background:var(--vio);color:#fff}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:hover{transform:translateY(-3px)}
+.opt:has(input:checked){border-color:var(--dk);box-shadow:6px 6px 0 var(--dk);transform:translate(-2px,-2px)}
+:root[data-theme=dark] .opt:has(input:checked){border-color:#fff;box-shadow:6px 6px 0 var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt:has(input:checked){border-color:#fff;box-shadow:6px 6px 0 var(--lime)}}
+.opt:has(input:focus-visible){outline:3px solid var(--vio);outline-offset:4px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ic{width:46px;height:46px}
+.arr{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;flex:none;transition:background .2s}
+.arr svg{width:16px;height:16px}
+.opt:has(input:checked) .arr{background:var(--dk);border-color:var(--dk);color:var(--lime)}
+.opt:nth-child(4):has(input:checked) .arr{background:var(--lime);border-color:var(--lime);color:var(--dk)}
+.opt h3{font-size:20px;line-height:1.2;font-weight:600;margin:10px 0 0}
+.opt .d{font-size:15px;opacity:.85;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;background:#16141a14}
+.opt:nth-child(4) .chip{background:#ffffff26}
+.band{position:relative;background:var(--lime);color:var(--dk);border-radius:28px;padding:clamp(24px,4vw,44px);overflow:hidden}
+.band .wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.band>*:not(.wave){position:relative}
+.band .hint{color:#3d3a44}
+.sets{display:grid;gap:12px}
+.set{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 20px}
+.set .t{font-weight:600}.set .h{font-size:14px;color:#5e5a66}
+.seg{display:inline-flex;background:#f1eef6;border-radius:99px;padding:4px;gap:2px}
+.seg button{font:inherit;font-weight:600;font-size:15px;min-height:40px;min-width:60px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:#5e5a66;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--vio);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.sw{position:relative;width:56px;height:32px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:99px;background:#d9d5e0;transition:background .2s}
+.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.sw input:checked+span{background:var(--vio)}.sw input:checked+span::after{transform:translateX(24px)}
+.sw input:focus-visible+span{outline:2px solid var(--vio);outline-offset:2px}
+.quote{position:relative;background:var(--vio);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);overflow:hidden}
+.quote .spark{position:absolute;right:clamp(16px,4vw,48px);top:clamp(16px,3vw,36px);width:clamp(48px,7vw,80px);height:auto}
+.quote h2{color:#fff}
+.svc{display:inline-block;background:var(--lime);color:var(--dk);font-weight:600;padding:4px 14px;border-radius:99px;margin:6px 0 22px}
+.big{font-size:clamp(52px,10vw,96px);line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.big small{font-size:.28em;font-weight:500;letter-spacing:0;opacity:.85}
+.rng{margin-top:12px;font-size:17px;opacity:.92}
+.rng b{font-weight:600;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:28px}
+.cell{background:#ffffff1c;border-radius:16px;padding:14px 16px}
+.k{font-size:14px;opacity:.8}.v{font-family:Lexend,sans-serif;font-size:19px;font-weight:600;white-space:nowrap}
+.v.s{font-family:inherit;font-size:15px;font-weight:500;white-space:normal}
+.tl{margin-top:24px}
+.bar{position:relative;height:12px;border-radius:99px;background:#ffffff2e}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--lime);transition:width .4s}
+.tls{display:flex;justify-content:space-between;font-size:13px;opacity:.8;margin-top:6px}
+.warn{display:none;margin-top:20px;padding:12px 16px;border-radius:14px;background:var(--lila);color:var(--dk);font-size:15px}
+.warn.on{display:block}
+.act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
+.quote .btn{background:var(--lime);color:var(--dk)}
+.quote .btn:focus-visible{outline-color:#fff}
+.ok{font-size:14px;opacity:.9}
+.note{color:var(--mute);font-size:13px;text-align:center;padding:18px 0 48px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Cotiza tu página web en un minuto<span class="ch" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3l8 7-8 7" fill="none" stroke="#c9e83a" stroke-width="4" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20"><path d="M4 3l8 7-8 7" fill="none" stroke="#c9e83a" stroke-width="4" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20"><path d="M4 3l8 7-8 7" fill="none" stroke="#c9e83a" stroke-width="4" stroke-linejoin="round"/></svg></span></h1>
+      <p class="sub">Elige lo que necesitas y al momento verás cuánto cuesta y cuándo puedes tener tu web lista.</p>
+      <a class="btn" href="#elige">Empezar
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+        <path d="M60 210c-10-90 70-160 170-150 60 6 90-30 150-10 70 24 90 110 60 170-26 52-10 110-80 130-80 22-120-20-190-10-70 10-100-60-110-130z" fill="#fff" opacity=".55"/>
+        <g transform="translate(95 85)">
+          <rect x="6" y="10" width="300" height="214" rx="18" fill="#16141a" opacity=".12"/>
+          <rect width="300" height="214" rx="18" fill="#fff"/>
+          <rect width="300" height="34" rx="18" fill="#16141a"/><rect y="18" width="300" height="16" fill="#16141a"/>
+          <circle cx="20" cy="17" r="5" fill="#dcf35b"/><circle cx="36" cy="17" r="5" fill="#e3cdf7"/><circle cx="52" cy="17" r="5" fill="#6c5cf0"/>
+          <rect x="20" y="52" width="150" height="16" rx="8" fill="#16141a"/>
+          <rect x="20" y="76" width="110" height="10" rx="5" fill="#cfc9d8"/>
+          <rect x="20" y="92" width="130" height="10" rx="5" fill="#cfc9d8"/>
+          <rect x="20" y="114" width="70" height="22" rx="11" fill="#6c5cf0"/>
+          <rect x="182" y="52" width="98" height="84" rx="14" fill="#e3cdf7"/>
+          <circle cx="231" cy="94" r="22" fill="#6c5cf0"/>
+          <rect x="20" y="152" width="80" height="50" rx="12" fill="#dcf35b"/>
+          <rect x="110" y="152" width="80" height="50" rx="12" fill="#e3cdf7"/>
+          <rect x="200" y="152" width="80" height="50" rx="12" fill="#6c5cf0"/>
+        </g>
+        <path d="M410 70l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#6c5cf0"/>
+        <path d="M70 300l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#dcf35b" stroke="#16141a" stroke-width="2"/>
+        <path d="M360 330c20-20 40-20 60 0" fill="none" stroke="#6c5cf0" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <section class="sec" id="elige">
+    <h2>¿Qué necesitas?</h2>
+    <p class="hint">Precios para webs sencillas de 1 a 2 páginas.</p>
+    <div class="opts" id="opts" role="radiogroup" aria-label="Servicio"></div>
+  </section>
+
+  <section class="band">
+    <svg class="wave" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 220C80 40 160 40 220 200S360 320 420 120 560 -20 640 160 800 300 860 100 980 20 1040 140" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="40" stroke-linecap="round"/>
+    </svg>
+    <h2>Cuéntanos un poco más</h2>
+    <p class="hint">Así ajustamos mejor tu presupuesto.</p>
+    <div class="sets">
+      <div class="set" id="mSet">
+        <div><div class="t">¿Cuántos meses de marketing?</div><div class="h">Para calcular el total de la cuota mensual.</div></div>
+        <div class="seg" id="months" role="group" aria-label="Meses"></div>
+      </div>
+      <div class="set">
+        <div><div class="t">Mi web necesita más de 2 páginas</div><div class="h">Te preparamos un presupuesto a medida.</div></div>
+        <label class="sw"><input type="checkbox" id="more" aria-label="Mi web necesita más de 2 páginas"><span></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="quote" aria-live="polite">
+      <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#dcf35b"/></svg>
+      <h2>Tu presupuesto</h2>
+      <div class="svc" id="svc"></div>
+      <div class="big" id="price"></div>
+      <div class="rng" id="rng"></div>
+      <div class="cols" id="cols"></div>
+      <div class="tl">
+        <div class="k" style="margin-bottom:8px">Plazo de entrega</div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="tls"><span>Inicio</span><span>2 semanas</span><span>1 mes</span><span>1,5 meses</span></div>
+      </div>
+      <div class="warn" id="warn">Como tu web tiene más de 2 páginas, este es el precio de partida. Te enviaremos un presupuesto a medida con el detalle.</div>
+      <div class="act">
+        <button class="btn" id="copy">Copiar mi presupuesto</button>
+        <span class="ok" id="ok"></span>
+      </div>
+    </div>
+  </section>
+  <p class="note">Precio orientativo. El presupuesto final se confirma tras hablar contigo.</p>
+</main>
+<script>
+{
+const I={
+  code:'<rect x="4" y="8" width="38" height="30" rx="7" fill="#fff" stroke="#16141a" stroke-width="2.5"/><path d="M17 18l-5 5 5 5M29 18l5 5-5 5" fill="none" stroke="#6c5cf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  pen:'<circle cx="23" cy="23" r="17" fill="#fff" stroke="#16141a" stroke-width="2.5"/><path d="M14 31l3-8 10-10 5 5-10 10z" fill="#6c5cf0" stroke="#16141a" stroke-width="2.2" stroke-linejoin="round"/>',
+  seo:'<circle cx="20" cy="20" r="12" fill="#e3cdf7" stroke="#16141a" stroke-width="2.5"/><path d="M29 29l10 10" stroke="#16141a" stroke-width="4" stroke-linecap="round"/><path d="M14 23l4-4 3 3 5-6" fill="none" stroke="#6c5cf0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  mkt:'<path d="M23 3l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#dcf35b" stroke="#16141a" stroke-width="2"/>'
+};
+const ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const S=[
+  {id:'impl',ic:'code',t:'Ya tengo el diseño',d:'Tú nos das el diseño y nosotros lo convertimos en tu web.',inc:['Desarrollo'],p:400,days:15,dl:'15 días',f:''},
+  {id:'dis',ic:'pen',t:'Diseño y desarrollo',d:'Diseñamos y construimos tu web desde cero.',inc:['Diseño','Desarrollo'],p:700,days:25,dl:'25 días',f:''},
+  {id:'seo',ic:'seo',t:'Web + posicionamiento en Google',d:'Tu web lista y preparada para que te encuentren (SEO-SEM).',inc:['Diseño','Desarrollo','SEO-SEM'],p:1300,days:45,dl:'1 mes y medio',f:'Revisamos los resultados contigo a los 6 meses'},
+  {id:'full',ic:'mkt',t:'Todo incluido: web + marketing digital',d:'Web, posicionamiento y marketing que trabaja para ti cada mes.',inc:['Diseño','Desarrollo','SEO-SEM','Marketing'],p:1300,fee:[400,1500],days:45,dl:'1 mes y medio',f:'Seguimiento y trabajo continuo cada mes'}
+];
+const MO=[3,6,12];
+const MARGIN=0.15; // amplitud del rango sobre la tarifa (interno, no visible)
+const $=id=>document.getElementById(id);
+const eur=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(Math.round(n))+' €';
+$('opts').innerHTML=S.map((s,i)=>`<label class="opt"><input type="radio" name="s" value="${s.id}" ${i===1?'checked':''}><span class="top"><svg class="ic" viewBox="0 0 46 46" aria-hidden="true">${I[s.ic]}</svg><span class="arr" data-a></span></span><h3>${s.t}</h3><span class="d">${s.d}</span><span class="chips">${s.inc.map(c=>`<span class="chip">${c}</span>`).join('')}</span></label>`).join('');
+let mo=12,txt='';
+const segs=()=>$('months').innerHTML=MO.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===mo}">${m} meses</button>`).join('');
+segs();
+function calc(){
+  const sel=document.querySelector('input[name=s]:checked');
+  document.querySelectorAll('[data-a]').forEach(a=>a.innerHTML=a.closest('label').contains(sel)?CHK:ARR);
+  const s=S.find(x=>x.id===sel.value);
+  const hi=s.p*(1+MARGIN);
+  $('mSet').style.display=s.fee?'':'none';
+  $('svc').textContent=s.t;
+  const webR=`${eur(s.p)} – ${eur(hi)}`;
+  const cols=[['Web, pago único',webR]];
+  if(s.fee){
+    $('price').innerHTML=eur(s.p)+' <small>+ cuota mensual</small>';
+    $('rng').innerHTML=`Marketing digital: <b>${eur(s.fee[0])} – ${eur(s.fee[1])}</b> al mes, según los servicios que elijas`;
+    cols.push([`Total ${mo} meses`,`${eur(s.p+s.fee[0]*mo)} – ${eur(hi+s.fee[1]*mo)}`]);
+  }else{
+    $('price').textContent=eur(s.p);
+    $('rng').innerHTML=`Rango orientativo: <b>${webR}</b>`;
+  }
+  cols.push(['Entrega',s.dl]);
+  if(s.f)cols.push(['Seguimiento',s.f]);
+  $('cols').innerHTML=cols.map(([k,v])=>`<div class="cell"><div class="k">${k}</div><div class="v${k==='Seguimiento'?' s':''}">${v}</div></div>`).join('');
+  $('fill').style.width=(s.days/45*100)+'%';
+  $('warn').classList.toggle('on',$('more').checked);
+  txt=`Presupuesto orientativo – ${s.t}\nIncluye: ${s.inc.join(', ')}\n`+cols.map(([k,v])=>`${k}: ${v}`).join('\n')+
+      ($('more').checked?'\nMás de 2 páginas: pendiente de presupuesto a medida':'')+`\n\nPrecio orientativo para webs sencillas de 1 a 2 páginas.`;
+}
+document.addEventListener('input',e=>{if(e.target.matches('input'))calc()});
+$('months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mo=+b.dataset.m;segs();calc()});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(txt);$('ok').textContent='Copiado al portapapeles'}
+  catch(e){$('ok').textContent='No se pudo copiar'}
+  setTimeout(()=>$('ok').textContent='',2500);
+});
+calc();
+}
+</script>
+</body>
+</html>
